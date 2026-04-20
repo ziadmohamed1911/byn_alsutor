@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بين السطور — منصة الكتب العربية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ========== NAV ========== -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">بين <span>السطور</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="showPage('home')"          class="active" id="nav-home">الرئيسية</a></li>
+      <li><a onclick="showPage('store')"                        id="nav-store">المكتبة</a></li>
+      <li><a onclick="showPage('latest')"                       id="nav-latest">الجديد</a></li>
+      <li><a onclick="showPage('categories')"                   id="nav-categories">التصنيفات</a></li>
+      <li><a onclick="showPage('authors')"                      id="nav-authors">المؤلفون</a></li>
+      <li><a onclick="showPage('quiz')"                         id="nav-quiz">اكتشف كتابك</a></li>
+      <li><a onclick="showPage('subscriptions')"                id="nav-subscriptions">الاشتراكات</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn desktop-only" onclick="showPage('search')" title="بحث">🔍</button>
+      <button class="icon-btn" onclick="showPage('cart')" title="السلة">
+        🛒 <span class="badge-dot" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn desktop-only" onclick="showPage('profile')" title="حسابي">👤</button>
+      <button class="btn btn-primary btn-sm desktop-only" onclick="showPage('login')">دخول</button>
+      <button class="icon-btn hamburger" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');closeMobile()">🏠 الرئيسية</a>
+  <a onclick="showPage('store');closeMobile()">📚 المكتبة</a>
+  <a onclick="showPage('latest');closeMobile()">✨ الجديد</a>
+  <a onclick="showPage('categories');closeMobile()">🗂️ التصنيفات</a>
+  <a onclick="showPage('authors');closeMobile()">✍️ المؤلفون</a>
+  <a onclick="showPage('quiz');closeMobile()">🧩 اكتشف كتابك</a>
+  <a onclick="showPage('subscriptions');closeMobile()">💎 الاشتراكات</a>
+  <a onclick="showPage('search');closeMobile()">🔍 البحث</a>
+  <a onclick="showPage('profile');closeMobile()">👤 حسابي</a>
+  <a onclick="showPage('login');closeMobile()">🔐 تسجيل الدخول</a>
+</div>
+
+
+<!-- ====================================================
+     HOME PAGE
+===================================================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-container container">
+      <div class="hero-content">
+        <span class="eyebrow">✦ منصة الكتب العربية الأولى</span>
+        <h1 class="hero-title">اكتشف عالمك<br><span>بين السطور</span></h1>
+        <p class="hero-sub">آلاف الكتب العربية والمترجمة في متناول يدك.<br>اقرأ، اشترِ، واكتشف كتابك التالي مع توصيات مخصصة لك.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold"    onclick="showPage('quiz')">🧩 اكتشف كتابك المثالي</button>
+          <button class="btn btn-outline" onclick="showPage('store')">تصفح المكتبة</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-num">+12,000</div><div class="hero-stat-label">كتاب متاح</div></div>
+          <div><div class="hero-stat-num">+850</div><div class="hero-stat-label">مؤلف عربي</div></div>
+          <div><div class="hero-stat-num">+45,000</div><div class="hero-stat-label">قارئ نشط</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-books" id="heroBooks"></div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="trust-strip">
+    <div class="container">
+      <div class="feature-strip">
+        <div class="feature-item">
+          <div class="feature-icon">📚</div>
+          <div class="feature-item-title">+12,000 كتاب</div>
+          <div class="feature-item-sub">مكتبة ضخمة</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🚀</div>
+          <div class="feature-item-title">توصيل فوري</div>
+          <div class="feature-item-sub">للكتب الرقمية</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-item-title">دفع آمن 100%</div>
+          <div class="feature-item-sub">مشفّر بالكامل</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">↩️</div>
+          <div class="feature-item-title">إلغاء مجاني</div>
+          <div class="feature-item-sub">في أي وقت</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED BOOKS -->
+  <section class="section-pad">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:0.5rem">
+        <div>
+          <span class="eyebrow">✦ الأكثر قراءة</span>
+          <div class="section-title">الكتب المميزة</div>
+          <p class="section-sub">أكثر ما يقرأه الناس هذا الأسبوع</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="showPage('store')">عرض الكل ←</button>
+      </div>
+      <div class="carousel-wrap">
+        <button class="carousel-btn next" onclick="slide('featured', -1)">→</button>
+        <button class="carousel-btn prev" onclick="slide('featured',  1)">←</button>
+        <div class="carousel-track" id="carousel-featured"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section-pad" style="background:var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">✦ استكشف</span>
+        <div class="section-title">تصفح حسب التصنيف</div>
+        <p class="section-sub">اعثر على كتابك المثالي في التصنيف الذي تحبه</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card cat-novel"   onclick="showPage('categories'); filterCategory('رواية')">
+          <div class="cat-card-icon">📖</div>
+          <div class="cat-card-name">رواية</div>
+          <div class="cat-card-count">3,200 كتاب</div>
+        </div>
+        <div class="cat-card cat-phil"    onclick="showPage('categories'); filterCategory('فلسفة')">
+          <div class="cat-card-icon">🔮</div>
+          <div class="cat-card-name">فلسفة</div>
+          <div class="cat-card-count">980 كتاب</div>
+        </div>
+        <div class="cat-card cat-history" onclick="showPage('categories'); filterCategory('تاريخ')">
+          <div class="cat-card-icon">🏛️</div>
+          <div class="cat-card-name">تاريخ</div>
+          <div class="cat-card-count">1,450 كتاب</div>
+        </div>
+        <div class="cat-card cat-poetry"  onclick="showPage('categories'); filterCategory('شعر')">
+          <div class="cat-card-icon">🌙</div>
+          <div class="cat-card-name">شعر</div>
+          <div class="cat-card-count">620 كتاب</div>
+        </div>
+        <div class="cat-card cat-science" onclick="showPage('categories'); filterCategory('علوم')">
+          <div class="cat-card-icon">🔭</div>
+          <div class="cat-card-name">علوم</div>
+          <div class="cat-card-count">1,100 كتاب</div>
+        </div>
+        <div class="cat-card cat-kids"    onclick="showPage('categories'); filterCategory('أطفال')">
+          <div class="cat-card-icon">🌈</div>
+          <div class="cat-card-name">أطفال</div>
+          <div class="cat-card-count">840 كتاب</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ CTA -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="cta-dark">
+        <div class="cta-content">
+          <span class="eyebrow">✦ جديد</span>
+          <div class="cta-title">لا تعرف ماذا تقرأ؟<br>دعنا نساعدك!</div>
+          <p class="cta-sub">أجب على خمسة أسئلة بسيطة واحصل على توصيات كتب مخصصة لشخصيتك وأسلوبك في القراءة.</p>
+          <button class="btn btn-gold" onclick="showPage('quiz')">ابدأ الاختبار الآن ←</button>
+        </div>
+        <div class="cta-stats">
+          <div class="cta-stat"><div class="cta-stat-num">5</div><div class="cta-stat-label">أسئلة فقط</div></div>
+          <div class="cta-stat"><div class="cta-stat-num">٣٠</div><div class="cta-stat-label">ثانية فقط</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIPTION TEASER -->
+  <section class="section-pad" style="background:var(--bg-2); border-top:1px solid var(--border)">
+    <div class="container">
+      <div class="sub-teaser">
+        <div class="section-header">
+          <span class="eyebrow">💎 اقرأ بلا حدود</span>
+          <div class="section-title">باقات الاشتراك في القراءة</div>
+          <p class="section-sub">اختر الباقة المناسبة لك واقرأ آلاف الكتب أونلاين</p>
+        </div>
+        <div class="sub-plans-grid">
+          <div class="sub-plan-card">
+            <div class="sub-plan-icon">📖</div>
+            <div class="sub-plan-name">كتاب واحد</div>
+            <div class="sub-plan-price" style="color:var(--sage)">29 <small>ر.س</small></div>
+            <div class="sub-plan-desc">ادفع مرة وحدة لكتاب واحد</div>
+          </div>
+          <div class="sub-plan-card featured">
+            <div class="sub-plan-badge">الأشهر</div>
+            <div class="sub-plan-icon">🌙</div>
+            <div class="sub-plan-name">شهري</div>
+            <div class="sub-plan-price" style="color:var(--ember)">79 <small>ر.س/شهر</small></div>
+            <div class="sub-plan-desc">قراءة غير محدودة</div>
+          </div>
+          <div class="sub-plan-card">
+            <div class="sub-plan-icon">⭐</div>
+            <div class="sub-plan-name">سنوي</div>
+            <div class="sub-plan-price" style="color:var(--gold)">45 <small>ر.س/شهر</small></div>
+            <div class="sub-plan-desc">وفّر 30% مقارنة بالشهري</div>
+          </div>
+          <div class="sub-plan-card">
+            <div class="sub-plan-icon">👑</div>
+            <div class="sub-plan-name">بريميوم</div>
+            <div class="sub-plan-price" style="color:#B47AB0">99 <small>ر.س/شهر</small></div>
+            <div class="sub-plan-desc">حتى 5 حسابات للعائلة</div>
+          </div>
+        </div>
+        <div class="sub-footer">
+          <button class="btn btn-primary" onclick="showPage('subscriptions')">اعرف المزيد واشترك الآن ←</button>
+          <p class="sub-note">أول 7 أيام مجاناً · إلغاء في أي وقت · بدون التزام</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section-pad" style="border-top:1px solid var(--border)">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">✦ آراء القراء</span>
+        <div class="section-title">ماذا يقول قراؤنا</div>
+        <p class="section-sub">تجارب حقيقية من مجتمع بين السطور</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"أفضل منصة للكتب العربية بلا منازع. الواجهة جميلة وسهلة الاستخدام والتوصيات دقيقة جداً."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:var(--ember)">س</div>
+            <div><div class="review-name">سارة المنصور</div><div class="review-count">قرأت 47 كتاباً</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"اكتشفت كتباً رائعة لم أكن لأجدها لولا اختبار التوصيات. شكراً بين السطور!"</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:var(--sage)">م</div>
+            <div><div class="review-name">محمد الشهري</div><div class="review-count">قرأ 23 كتاباً</div></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p class="review-text">"مكتبة ضخمة بأسعار معقولة. الشحن سريع والتغليف أنيق جداً. أنصح به بشدة."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:var(--gold); color:var(--bg)">ن</div>
+            <div><div class="review-name">نورة العتيبي</div><div class="review-count">قرأت 31 كتاباً</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ====================================================
+     STORE PAGE
+===================================================== -->
+<div class="page" id="page-store">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">✦ استكشف</span>
+      <div class="section-title">المكتبة الكاملة</div>
+      <p class="section-sub">اكتشف أكثر من 12,000 كتاب عربي ومترجم</p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px; padding-bottom:60px">
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:24px">
+      <div class="cat-pills" style="flex:1; margin:0">
+        <button class="cat-pill active" onclick="filterStoreByCategory(this,'all')">الكل</button>
+        <button class="cat-pill" onclick="filterStoreByCategory(this,'رواية')">رواية</button>
+        <button class="cat-pill" onclick="filterStoreByCategory(this,'فلسفة')">فلسفة</button>
+        <button class="cat-pill" onclick="filterStoreByCategory(this,'تاريخ')">تاريخ</button>
+        <button class="cat-pill" onclick="filterStoreByCategory(this,'شعر')">شعر</button>
+        <button class="cat-pill" onclick="filterStoreByCategory(this,'علوم')">علوم</button>
+      </div>
+      <select class="filter-select" onchange="sortBooks(this.value)">
+        <option value="default">الترتيب الافتراضي</option>
+        <option value="price-asc">الأقل سعراً</option>
+        <option value="price-desc">الأعلى سعراً</option>
+        <option value="rating">الأعلى تقييماً</option>
+        <option value="newest">الأحدث</option>
+      </select>
+    </div>
+    <div class="grid-2" id="storeGrid"></div>
+    <div style="text-align:center; margin-top:40px">
+      <button class="btn btn-outline" onclick="loadMoreBooks()">تحميل المزيد</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     LATEST PAGE
+===================================================== -->
+<div class="page" id="page-latest">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">✦ وصل حديثاً</span>
+      <div class="section-title">✨ أحدث الإصدارات</div>
+      <p class="section-sub">أحدث ما وصل إلى مكتبتنا هذا الشهر</p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px; padding-bottom:60px">
+    <div class="cat-pills">
+      <button class="cat-pill active">🔥 هذا الأسبوع</button>
+      <button class="cat-pill">هذا الشهر</button>
+      <button class="cat-pill">هذا العام</button>
+    </div>
+    <div class="grid-2" id="latestGrid"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     QUIZ PAGE
+===================================================== -->
+<div class="page" id="page-quiz">
+  <div class="page-hero-dark">
+    <div class="container">
+      <span class="eyebrow">✦ اختبار الشخصية القرائية</span>
+      <div class="section-title">اكتشف كتابك المثالي</div>
+      <p class="section-sub" style="max-width:500px; margin:0 auto">خمسة أسئلة سريعة لمعرفة شخصيتك القرائية وتقديم توصيات مناسبة تماماً لك</p>
+    </div>
+  </div>
+  <div class="container" style="padding:60px 24px">
+    <div class="quiz-card" id="quizContainer"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     CART PAGE
+===================================================== -->
+<div class="page" id="page-cart">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">✦ مشترياتك</span>
+      <div class="section-title">🛒 سلة التسوق</div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px; padding-bottom:60px">
+    <div class="cart-layout">
+      <div id="cartItems"></div>
+      <div class="cart-summary">
+        <div class="cart-summary-title">ملخص الطلب</div>
+        <div class="summary-row"><span>المجموع الفرعي</span><span id="cartSubtotal">0 ريال</span></div>
+        <div class="summary-row"><span>الشحن</span><span style="color:var(--sage)">مجاني</span></div>
+        <div class="summary-row"><span>الضريبة (15%)</span><span id="cartTax">0 ريال</span></div>
+        <div class="summary-row total"><span>الإجمالي</span><span id="cartTotal">0 ريال</span></div>
+        <button class="btn btn-primary btn-full" style="margin-top:20px" onclick="showCheckout()">المتابعة للدفع ←</button>
+        <div class="payment-methods">
+          <button class="pay-btn" onclick="showToast('🔒 جارٍ الانتقال إلى Stripe...')">💳 بطاقة</button>
+          <button class="pay-btn" onclick="showToast('🅿️ PayPal...')">🅿️ PayPal</button>
+          <button class="pay-btn" onclick="showToast('🍎 Apple Pay...')">🍎 Apple Pay</button>
+        </div>
+        <div class="cart-secure">🔒 جميع المعاملات مشفرة وآمنة 100%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     LOGIN PAGE
+===================================================== -->
+<div class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-art">
+      <div class="auth-art-inner">
+        <div class="auth-logo">بين <span>السطور</span></div>
+        <p class="auth-tagline">منصتك العربية الأولى للكتب.<br>اقرأ، اكتشف، وشارك شغفك بالقراءة مع مجتمع يحب الكتب مثلك.</p>
+        <div class="auth-stats">
+          <div><div class="auth-stat-num">+12K</div><div class="auth-stat-label">كتاب</div></div>
+          <div><div class="auth-stat-num">+45K</div><div class="auth-stat-label">قارئ</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="auth-form">
+
+        <!-- Login Tab -->
+        <div id="loginTab">
+          <div class="auth-title">مرحباً بعودتك</div>
+          <p class="auth-sub">سجل الدخول للوصول إلى مكتبتك</p>
+          <button class="social-btn" onclick="showToast('جارٍ تسجيل الدخول عبر Google...')"><span>G</span> متابعة عبر Google</button>
+          <button class="social-btn" onclick="showToast('جارٍ تسجيل الدخول عبر Facebook...')"><span>f</span> متابعة عبر Facebook</button>
+          <div class="or-divider">أو</div>
+          <div style="display:flex; flex-direction:column; gap:14px">
+            <input class="input-field" type="email" placeholder="البريد الإلكتروني">
+            <div style="position:relative">
+              <input class="input-field" type="password" placeholder="كلمة المرور" id="passInput">
+              <button style="position:absolute;left:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--cream-3)" onclick="togglePass()">👁️</button>
+            </div>
+            <div class="remember-row">
+              <label class="remember-label"><input type="checkbox"> تذكرني</label>
+              <a class="forgot-link">نسيت كلمة المرور؟</a>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="showToast('✓ تم تسجيل الدخول!'); showPage('profile')">تسجيل الدخول</button>
+          </div>
+          <p class="auth-switch">ليس لديك حساب؟ <a onclick="switchAuth('signup')">أنشئ حساباً</a></p>
+        </div>
+
+        <!-- Signup Tab -->
+        <div id="signupTab" style="display:none">
+          <div class="auth-title">انضم إلينا</div>
+          <p class="auth-sub">أنشئ حسابك وابدأ رحلة القراءة</p>
+          <div style="display:flex; flex-direction:column; gap:14px">
+            <input class="input-field" type="text"     placeholder="الاسم الكامل">
+            <input class="input-field" type="email"    placeholder="البريد الإلكتروني">
+            <input class="input-field" type="password" placeholder="كلمة المرور">
+            <button class="btn btn-primary btn-full" onclick="showToast('✓ تم إنشاء الحساب!'); showPage('profile')">إنشاء الحساب</button>
+          </div>
+          <p class="auth-switch">لديك حساب؟ <a onclick="switchAuth('login')">سجل الدخول</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     PROFILE PAGE
+===================================================== -->
+<div class="page" id="page-profile">
+  <div class="profile-header">
+    <div class="container">
+      <div class="profile-header-inner">
+        <div class="profile-avatar">س</div>
+        <div>
+          <div class="profile-name">سارة المنصور</div>
+          <p class="profile-meta">عضوة منذ يناير 2023 · قرأت 47 كتاباً هذا العام</p>
+          <div class="profile-stats">
+            <div><div class="profile-stat-num">47</div><div class="profile-stat-label">كتاب مقروء</div></div>
+            <div><div class="profile-stat-num">12</div><div class="profile-stat-label">في المفضلة</div></div>
+            <div><div class="profile-stat-num">28</div><div class="profile-stat-label">مراجعة</div></div>
+          </div>
+        </div>
+        <button class="btn btn-outline" style="margin-right:auto" onclick="showToast('تعديل الملف الشخصي')">تعديل الملف</button>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding:0 24px 60px">
+    <div class="profile-tabs">
+      <div class="profile-tab active" onclick="switchProfileTab(this,'library')">📚 مكتبتي</div>
+      <div class="profile-tab" onclick="switchProfileTab(this,'reading')">📖 أقرأ الآن</div>
+      <div class="profile-tab" onclick="switchProfileTab(this,'favorites')">❤️ المفضلة</div>
+      <div class="profile-tab" onclick="switchProfileTab(this,'reviews')">⭐ مراجعاتي</div>
+    </div>
+    <div id="profileTabContent"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     SEARCH PAGE
+===================================================== -->
+<div class="page" id="page-search">
+  <div class="search-hero">
+    <div class="container search-hero-inner">
+      <span class="eyebrow">✦ اعثر على كتابك</span>
+      <div class="section-title">البحث في المكتبة</div>
+      <p class="section-sub">ابحث عن أي كتاب، مؤلف، أو تصنيف</p>
+      <div class="search-big">
+        <input type="text" id="searchInput" placeholder="ابحث عن كتاب، مؤلف، أو موضوع..." oninput="performSearch()">
+        <button onclick="performSearch()">بحث</button>
+      </div>
+      <div class="search-filters">
+        <select class="filter-select" id="searchCat" onchange="performSearch()">
+          <option value="">كل التصنيفات</option>
+          <option value="رواية">رواية</option>
+          <option value="فلسفة">فلسفة</option>
+          <option value="تاريخ">تاريخ</option>
+          <option value="شعر">شعر</option>
+          <option value="علوم">علوم</option>
+        </select>
+        <select class="filter-select" id="searchLang" onchange="performSearch()">
+          <option value="">كل اللغات</option>
+          <option value="عربي">عربي</option>
+          <option value="مترجم">مترجم</option>
+        </select>
+        <select class="filter-select" id="searchPrice" onchange="performSearch()">
+          <option value="">كل الأسعار</option>
+          <option value="0-50">أقل من 50 ريال</option>
+          <option value="50-100">50-100 ريال</option>
+          <option value="100+">أكثر من 100 ريال</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px; padding-bottom:60px">
+    <div id="searchResults"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     AUTHORS PAGE
+===================================================== -->
+<div class="page" id="page-authors">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">✦ أصوات الأدب العربي</span>
+      <div class="section-title">المؤلفون</div>
+      <p class="section-sub">تعرف على أبرز الكتّاب العرب</p>
+    </div>
+  </div>
+  <div class="container" style="padding-top:32px; padding-bottom:60px">
+    <div class="grid-3" id="authorsGrid"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     AUTHOR DETAIL PAGE
+===================================================== -->
+<div class="page" id="page-author-detail">
+  <div class="author-banner">
+    <div class="container">
+      <button class="back-btn" onclick="showPage('authors')">→ رجوع</button>
+      <div class="author-banner-inner">
+        <div>
+          <div class="author-avatar" id="authorAvatar">ن</div>
+          <button class="btn btn-outline" style="margin-top:14px; width:140px; justify-content:center; font-size:0.83rem" onclick="showToast('✓ جارٍ متابعة المؤلف')">+ متابعة</button>
+        </div>
+        <div class="author-info">
+          <span class="eyebrow">✦ صفحة المؤلف</span>
+          <div class="author-name" id="authorName"></div>
+          <p class="author-bio" id="authorBio"></p>
+          <div class="author-tags" id="authorExtraInfo"></div>
+          <div id="authorAwards"></div>
+          <div class="author-stats" id="authorStats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="author-quote-strip">
+    <div class="container">
+      <div class="author-quote-inner">
+        <div class="quote-mark">"</div>
+        <p class="quote-text" id="authorQuote"></p>
+        <div class="quote-mark">"</div>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding:48px 24px 60px">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; flex-wrap:wrap; gap:12px">
+      <div>
+        <div class="section-title" style="font-size:1.55rem">أعمال المؤلف</div>
+        <p class="section-sub" style="margin-bottom:0">أبرز وأشهر الكتب المنشورة</p>
+      </div>
+      <div class="cat-pills" style="margin:0">
+        <button class="cat-pill active" onclick="filterAuthorBooks(this,'all')">الكل</button>
+        <button class="cat-pill" onclick="filterAuthorBooks(this,'رواية')">روايات</button>
+        <button class="cat-pill" onclick="filterAuthorBooks(this,'شعر')">شعر</button>
+      </div>
+    </div>
+    <div class="grid-2" id="authorBooksGrid"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     CATEGORIES PAGE
+===================================================== -->
+<div class="page" id="page-categories">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">✦ استكشف</span>
+      <div class="section-title" id="catPageTitle">🗂️ التصنيفات</div>
+    </div>
+  </div>
+  <div class="container" style="padding:32px 24px 60px">
+    <div class="cat-pills" id="catFilterPills">
+      <button class="cat-pill active" onclick="filterCat(this,'all')">الكل</button>
+      <button class="cat-pill" onclick="filterCat(this,'رواية')">رواية</button>
+      <button class="cat-pill" onclick="filterCat(this,'فلسفة')">فلسفة</button>
+      <button class="cat-pill" onclick="filterCat(this,'تاريخ')">تاريخ</button>
+      <button class="cat-pill" onclick="filterCat(this,'شعر')">شعر</button>
+      <button class="cat-pill" onclick="filterCat(this,'علوم')">علوم</button>
+      <button class="cat-pill" onclick="filterCat(this,'أطفال')">أطفال</button>
+    </div>
+    <div class="grid-2" id="catBooksGrid"></div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     REVIEWS PAGE
+===================================================== -->
+<div class="page" id="page-reviews">
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">✦ آراء القراء</span>
+      <div class="section-title">مراجعات الكتاب</div>
+      <p class="section-sub" id="reviewBookTitle">ثلاثية القاهرة - نجيب محفوظ</p>
+    </div>
+  </div>
+  <div class="container" style="padding:32px 24px 60px">
+    <div class="reviews-layout">
+      <div class="rating-card">
+        <div class="rating-big">4.7</div>
+        <div class="stars" style="font-size:1.4rem; margin:8px 0">★★★★★</div>
+        <div class="rating-count">بناءً على 1,247 مراجعة</div>
+        <hr class="divider">
+        <div class="rating-bars">
+          <div class="rating-bar-row"><span>5 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:72%"></div></div><span>72%</span></div>
+          <div class="rating-bar-row"><span>4 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:18%"></div></div><span>18%</span></div>
+          <div class="rating-bar-row"><span>3 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:7%"></div></div><span>7%</span></div>
+          <div class="rating-bar-row"><span>2 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:2%"></div></div><span>2%</span></div>
+          <div class="rating-bar-row"><span>1 ★</span><div class="rating-bar-bg"><div class="rating-bar-fill" style="width:1%"></div></div><span>1%</span></div>
+        </div>
+        <button class="btn btn-primary btn-full" style="margin-top:20px" onclick="document.getElementById('reviewForm').scrollIntoView({behavior:'smooth'})">اكتب مراجعة</button>
+      </div>
+      <div>
+        <div id="reviewsList"></div>
+        <div class="review-form" id="reviewForm">
+          <div class="review-form-title">اكتب مراجعتك</div>
+          <div style="margin-bottom:16px">
+            <label style="font-size:0.85rem; color:var(--cream-3); display:block; margin-bottom:8px">تقييمك</label>
+            <div class="star-input">
+              <input type="radio" id="s5" name="reviewStars" value="5"><label for="s5">★</label>
+              <input type="radio" id="s4" name="reviewStars" value="4"><label for="s4">★</label>
+              <input type="radio" id="s3" name="reviewStars" value="3"><label for="s3">★</label>
+              <input type="radio" id="s2" name="reviewStars" value="2"><label for="s2">★</label>
+              <input type="radio" id="s1" name="reviewStars" value="1"><label for="s1">★</label>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px">
+            <input class="input-field" type="text" placeholder="عنوان المراجعة">
+            <textarea class="input-field" rows="4" placeholder="شارك رأيك في الكتاب..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="submitReview()">نشر المراجعة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     SUBSCRIPTIONS PAGE
+===================================================== -->
+<div class="page" id="page-subscriptions">
+  <div class="page-hero-dark">
+    <div class="container">
+      <span class="eyebrow">✦ اشترك واقرأ بلا حدود</span>
+      <h1 class="section-title">اختر باقتك وابدأ<br>رحلة القراءة الآن</h1>
+      <p class="section-sub" style="max-width:520px; margin:0 auto">آلاف الكتب في متناول يدك مع باقات مرنة تناسب كل قارئ</p>
+      <div class="billing-toggle">
+        <span id="toggleMonthly" class="billing-label" onclick="toggleBilling('monthly')">شهري</span>
+        <div class="billing-switch" id="billingToggle" onclick="toggleBilling()">
+          <div class="billing-dot" id="billingDot"></div>
+        </div>
+        <span id="toggleYearly" class="billing-label" style="opacity:0.6" onclick="toggleBilling('yearly')">
+          سنوي <span class="save-badge">وفّر 30%</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding:64px 24px">
+    <div class="plans-grid" id="plansGrid"></div>
+  </div>
+
+  <!-- Comparison table -->
+  <div style="background:var(--bg-2); padding:64px 0; border-top:1px solid var(--border)">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">مقارنة الباقات</div>
+        <p class="section-sub">كل ما تحتاج معرفته قبل الاشتراك</p>
+      </div>
+      <div style="overflow-x:auto; margin-top:32px">
+        <table style="width:100%; border-collapse:collapse; background:var(--bg-3); border-radius:16px; overflow:hidden; border:1px solid var(--border)">
+          <thead>
+            <tr style="background:var(--bg-4)">
+              <th style="padding:16px 20px; text-align:right; font-family:var(--ff-d); font-weight:400; color:var(--cream-2)">الميزة</th>
+              <th style="padding:16px 20px; text-align:center; font-family:var(--ff-d); font-weight:400; color:var(--cream-2)">كتاب واحد</th>
+              <th style="padding:16px 20px; text-align:center; font-family:var(--ff-d); font-weight:400; background:rgba(196,96,46,0.15); color:var(--ember)">شهري ⭐</th>
+              <th style="padding:16px 20px; text-align:center; font-family:var(--ff-d); font-weight:400; color:var(--cream-2)">سنوي</th>
+              <th style="padding:16px 20px; text-align:center; font-family:var(--ff-d); font-weight:400; background:rgba(201,165,90,0.1); color:var(--gold)">بريميوم</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="container" style="padding:64px 24px">
+    <div class="section-header">
+      <div class="section-title">أسئلة شائعة</div>
+    </div>
+    <div style="max-width:700px; margin:0 auto" id="faqList"></div>
+  </div>
+
+  <!-- Testimonials -->
+  <div style="background:var(--bg-2); padding:60px 0; border-top:1px solid var(--border)">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">ماذا يقول المشتركون</div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card" style="background:var(--bg-3)">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"الباقة الشهرية تستحق كل ريال. قرأت 12 كتاباً في شهرين!"</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:var(--ember)">ه</div>
+            <div><div class="review-name">هند الغامدي</div><div class="review-count">مشتركة بالباقة الشهرية</div></div>
+          </div>
+        </div>
+        <div class="review-card" style="background:var(--bg-3)">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"اشتريت الباقة السنوية وكانت أفضل قرار في 2024."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:var(--sage)">ع</div>
+            <div><div class="review-name">عمر الفيصل</div><div class="review-count">مشترك بالباقة السنوية</div></div>
+          </div>
+        </div>
+        <div class="review-card" style="background:var(--bg-3)">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"الباقة البريميوم رائعة للعائلة. أولادي يقرأون وأنا أقرأ!"</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:var(--gold); color:var(--bg)">م</div>
+            <div><div class="review-name">منى الزهراني</div><div class="review-count">مشتركة بالباقة البريميوم</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final CTA -->
+  <div style="background:linear-gradient(135deg, var(--ember-dim), var(--ember)); padding:60px 0; text-align:center">
+    <div class="container">
+      <div class="section-title">ابدأ القراءة اليوم</div>
+      <p style="color:rgba(255,255,255,0.8); margin-bottom:28px">أول 7 أيام مجاناً لجميع الباقات الجديدة</p>
+      <button class="btn btn-gold" style="padding:14px 40px" onclick="showToast('🎉 سيتم تفعيل نسختك التجريبية المجانية!')">ابدأ نسختك المجانية ←</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     BOOK MODAL
+===================================================== -->
+<div class="modal-overlay" id="bookModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-title" id="modalTitle">تفاصيل الكتاب</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-book-layout">
+        <div>
+          <div id="modalCover" style="border-radius:12px; overflow:hidden; height:280px; display:flex; align-items:center; justify-content:center;"></div>
+          <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="addToCartFromModal()">إضافة إلى السلة 🛒</button>
+          <button class="btn btn-outline btn-full" style="margin-top:10px" onclick="showToast('📖 جارٍ فتح الكتاب...')">اقرأ نموذجاً مجانياً</button>
+        </div>
+        <div>
+          <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap">
+            <span class="tag" id="modalCategory"></span>
+            <span class="badge" id="modalBadge">جديد</span>
+          </div>
+          <h2 style="font-family:var(--ff-d); font-size:1.55rem; margin-bottom:6px; color:var(--cream)" id="modalBookTitle"></h2>
+          <p style="color:var(--cream-3); font-size:0.88rem; margin-bottom:10px" id="modalAuthorName"></p>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap">
+            <span class="stars" id="modalStars"></span>
+            <span style="font-size:0.83rem; color:var(--cream-3)" id="modalRatingCount"></span>
+            <span class="price" id="modalPrice"></span>
+            <span class="old-price" id="modalOldPrice"></span>
+          </div>
+          <p style="line-height:1.9; color:var(--cream-2); font-size:0.92rem" id="modalDesc"></p>
+          <hr class="divider">
+          <div class="modal-meta-grid">
+            <div><div class="modal-meta-label">الناشر</div><div class="modal-meta-value" id="modalPublisher"></div></div>
+            <div><div class="modal-meta-label">السنة</div><div class="modal-meta-value" id="modalYear"></div></div>
+            <div><div class="modal-meta-label">الصفحات</div><div class="modal-meta-value" id="modalPages"></div></div>
+            <div><div class="modal-meta-label">اللغة</div><div class="modal-meta-value" id="modalLang"></div></div>
+          </div>
+          <hr class="divider">
+          <p style="font-size:0.83rem; font-weight:500; margin-bottom:12px; color:var(--cream-2)">مراجعات القراء</p>
+          <div id="modalReviews"></div>
+          <a onclick="showPage('reviews'); closeModal()" style="font-size:0.83rem; color:var(--ember); cursor:pointer; display:block; margin-top:8px">عرض جميع المراجعات ←</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     FOOTER
+===================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">بين <span>السطور</span></div>
+        <p class="footer-desc">منصة الكتب العربية الأولى لاكتشاف وشراء وقراءة الكتب بتجربة سلسة واحترافية.</p>
+        <div class="footer-socials">
+          <button class="social-icon" onclick="showToast('تويتر')">𝕏</button>
+          <button class="social-icon" onclick="showToast('إنستغرام')">📷</button>
+          <button class="social-icon" onclick="showToast('يوتيوب')">▶</button>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>استكشاف</h4>
+        <ul>
+          <li><a onclick="showPage('store')">المكتبة الكاملة</a></li>
+          <li><a onclick="showPage('latest')">أحدث الإصدارات</a></li>
+          <li><a onclick="showPage('categories')">التصنيفات</a></li>
+          <li><a onclick="showPage('authors')">المؤلفون</a></li>
+          <li><a onclick="showPage('subscriptions')">باقات الاشتراك</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>الحساب</h4>
+        <ul>
+          <li><a onclick="showPage('login')">تسجيل الدخول</a></li>
+          <li><a onclick="showPage('profile')">ملفي الشخصي</a></li>
+          <li><a onclick="showPage('cart')">سلة التسوق</a></li>
+          <li><a onclick="showPage('quiz')">اختبار التوصيات</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>الدعم</h4>
+        <ul>
+          <li><a onclick="showToast('مركز المساعدة')">مركز المساعدة</a></li>
+          <li><a onclick="showToast('تواصل معنا')">تواصل معنا</a></li>
+          <li><a onclick="showToast('سياسة الخصوصية')">سياسة الخصوصية</a></li>
+          <li><a onclick="showToast('شروط الاستخدام')">شروط الاستخدام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 بين السطور. جميع الحقوق محفوظة.</span>
+      <span>صُنع بـ ❤️ للقراء العرب</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
